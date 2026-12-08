@@ -1,0 +1,24 @@
+.github/workflows/deploy.yml
+  s_217ff47003ad8f::t_18997bfb071db0 5-6
+  s_217ff47003ad8f::t_a3d8e5fb1ba647 124-156
+tests/unit/test_ci_contract.py
+  s_217ff47003ad8f::t_7d1d4e45e4cbd8 35-36
+  s_217ff47003ad8f::t_01d51e69a819bf 20,24-26,31-34,37
+  s_217ff47003ad8f::t_e5f83f2ed1b40b 38-39
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "08db7f1abeaa83e951e7d77ce0abde37de282eaf",
+  "prompts": {},
+  "sessions": {
+    "s_217ff47003ad8f": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "e74ea5a8-88a3-4b25-b052-bba39b8a0b4e",
+        "model": "claude-sonnet-4-6"
+      },
+      "human_author": "razuk <razuk@atualizabrasil.news>"
+    }
+  }
+}
