@@ -2,6 +2,8 @@ name: CI/CD Pipeline
 
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
 
 permissions:
   contents: read
@@ -119,3 +121,36 @@ jobs:
             ghcr.io/fran981259/portal-cerrado-frontend:${{ github.sha }}
           cache-from: type=gha
           cache-to: type=gha,mode=max
+
+  deploy:
+    needs: publish
+    runs-on: ubuntu-latest
+    steps:
+      - name: Deploy imagens na VPS via SSH
+        uses: appleboy/ssh-action@v1.2.0
+        env:
+          DEPLOY_SHA: ${{ github.sha }}
+          GHCR_TOKEN: ${{ secrets.GHCR_PAT || github.token }}
+          GHCR_ACTOR: ${{ github.actor }}
+        with:
+          host: 13.140.149.158
+          username: razuk
+          key: ${{ secrets.VPS_SSH_KEY }}
+          envs: DEPLOY_SHA,GHCR_TOKEN,GHCR_ACTOR
+          script: |
+            set -euo pipefail
+            STACK=cerrado
+            BE="ghcr.io/fran981259/portal-cerrado-backend:${DEPLOY_SHA}"
+            FE="ghcr.io/fran981259/portal-cerrado-frontend:${DEPLOY_SHA}"
+
+            echo "${GHCR_TOKEN}" | docker login ghcr.io -u "${GHCR_ACTOR}" --password-stdin
+            docker pull "${BE}"
+            docker pull "${FE}"
+
+            docker service update --force --image "${BE}" "${STACK}_portal_cerrado"
+            docker service update --force --image "${BE}" "${STACK}_celery_worker"
+            docker service update --force --image "${BE}" "${STACK}_celery_beat"
+            docker service update --force --image "${BE}" "${STACK}_flower"
+            docker service update --force --image "${FE}" "${STACK}_frontend"
+
+            echo "Deploy ${DEPLOY_SHA} concluído"

@@ -17,13 +17,24 @@ def _deploy() -> dict:
 
 # ── deploy.yml contracts ──────────────────────────────────────────────────────
 
-def test_publish_workflow_requires_manual_dispatch_and_immutable_tags() -> None:
+def test_publish_workflow_has_expected_triggers_and_immutable_tags() -> None:
     workflow = _deploy()
     content = _DEPLOY.read_text(encoding="utf-8")
 
-    assert workflow[True] == {"workflow_dispatch": None}
+    triggers = workflow[True] or {}
+    assert "workflow_dispatch" in triggers, "deploy deve manter disparo manual"
+    assert "push" in triggers, "deploy deve disparar automaticamente em push para main"
     assert ":latest" not in content
     assert "${{ github.sha }}" in content
+
+
+def test_deploy_job_exists_and_needs_publish() -> None:
+    """job deploy deve existir e aguardar publish."""
+    workflow = _deploy()
+    assert "deploy" in workflow["jobs"], "deploy.yml deve ter job deploy após publish"
+    needs_raw = workflow["jobs"]["deploy"].get("needs", [])
+    deploy_needs = {needs_raw} if isinstance(needs_raw, str) else set(needs_raw)
+    assert "publish" in deploy_needs, "job deploy deve aguardar publish"
 
 
 def test_update_script_uses_swarm_stack_and_full_commit_sha() -> None:
