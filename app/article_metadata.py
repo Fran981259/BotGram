@@ -131,15 +131,17 @@ class ArticleMetadataMixin:
     def _extract_image(self, soup: BeautifulSoup, jsonld: Optional[Dict], page_url: str = "") -> Optional[str]:
         # 0) Video poster (se a matéria tiver vídeo mobile / player com poster estático)
         for video in soup.find_all("video"):
-            poster = video.get("poster") or video.get("data-poster")
-            if poster and self._is_valid_image_url(poster):
+            raw_poster = video.get("poster") or video.get("data-poster")
+            poster = raw_poster[0] if isinstance(raw_poster, list) and raw_poster else raw_poster
+            if isinstance(poster, str) and poster and self._is_valid_image_url(poster):
                 return self._abs_url(poster, page_url)
 
         # 0b) JSON-LD VideoObject thumbnail
         if jsonld:
             v_type = jsonld.get("@type")
             if v_type == "VideoObject" or "video" in jsonld:
-                v_obj = jsonld.get("video") if isinstance(jsonld.get("video"), dict) else jsonld
+                raw_video = jsonld.get("video")
+                v_obj = raw_video if isinstance(raw_video, dict) else jsonld
                 thumb = v_obj.get("thumbnailUrl") or v_obj.get("thumbnail")
                 if isinstance(thumb, list) and thumb:
                     thumb = thumb[0]

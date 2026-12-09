@@ -48,7 +48,7 @@ console.log('\nbuildArticleJsonLd');
   assert(ld.datePublished === article.published_at, "datePublished deve ser published_at");
   assert(ld.dateModified === article.updated_at, "dateModified deve ser updated_at");
   assert(ld.author.name === 'Enzo Bianchi', "author.name presente");
-  assert(ld.author.url?.includes('enzo.bianchi'), "author.url presente");
+  assert(Boolean(ld.author.url?.includes('enzo.bianchi')), "author.url presente");
   assert(Array.isArray(ld.image) && ld.image[0] === article.image_url, "image deve ser array com image_url");
   assert(ld.inLanguage === 'pt-BR', "inLanguage deve ser pt-BR");
   assert(ld.isAccessibleForFree === true, "isAccessibleForFree deve ser true");

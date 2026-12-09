@@ -8,7 +8,7 @@ const API = process.env.NEXT_PUBLIC_API_URL ?? "";
 export function Tracker() {
   const pathname = usePathname();
   const viewIdRef = useRef<number | null>(null);
-  const startRef = useRef<number>(Date.now());
+  const startRef = useRef<number>(0);
 
   useEffect(() => {
     viewIdRef.current = null;
