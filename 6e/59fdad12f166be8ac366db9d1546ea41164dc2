@@ -1,0 +1,26 @@
+requirements.txt
+  s_d0f73c792673b8::t_2cdbfe542ce4db 17
+app/auditor_compliance_checks.py
+  s_d0f73c792673b8::t_4858259413059c 62
+frontend/src/app/privacidade/page.tsx
+  s_d0f73c792673b8::t_4858259413059c 28-30,32-37,40-55,57,59,61-63,67-73,75,79-88
+  s_d0f73c792673b8::t_de5f5b7c7d032e 74
+app/analytics_routes.py
+  s_d0f73c792673b8::t_2cdbfe542ce4db 5,83,85-90,95-106,110-114
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "6e59fdad12f166be8ac366db9d1546ea41164dc2",
+  "prompts": {},
+  "sessions": {
+    "s_d0f73c792673b8": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "2fca8048-9a6f-483f-8d71-7d383d18ae1f",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "razuk <razuk@atualizabrasil.news>"
+    }
+  }
+}
