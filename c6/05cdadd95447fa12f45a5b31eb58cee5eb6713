@@ -1,0 +1,19 @@
+requirements.txt
+  s_d0f73c792673b8::t_7c5b080c7b36f4 30
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "c605cdadd95447fa12f45a5b31eb58cee5eb6713",
+  "prompts": {},
+  "sessions": {
+    "s_d0f73c792673b8": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "2fca8048-9a6f-483f-8d71-7d383d18ae1f",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "razuk <razuk@atualizabrasil.news>"
+    }
+  }
+}
