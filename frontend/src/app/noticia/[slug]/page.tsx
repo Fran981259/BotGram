@@ -12,7 +12,7 @@ import {
   sanitizeArticleHtml,
   serializeJsonLd,
 } from '@/lib/formatArticle';
-import { categorySlug, getCategory, PATTERN_IMAGES } from '@/lib/categories';
+import { categorySlug, getCategory, DEFAULT_ARTICLE_IMAGE } from '@/lib/categories';
 import { ArticleQuickGuide } from '@/components/article/ArticleQuickGuide';
 import { ArticleImage } from '@/components/home/ArticleImage';
 import { ArticleShareActions } from '@/components/article/ArticleShareActions';
@@ -38,7 +38,7 @@ export async function generateMetadata({
   try {
     const article = await fetchArticleBySlug(slug);
     if (!article) return { title: 'Notícia não encontrada' };
-    const image = article.image_url || PATTERN_IMAGES[article.category] || PATTERN_IMAGES.general;
+    const image = article.image_url || `${base}${DEFAULT_ARTICLE_IMAGE}`;
     return {
       title: article.title,
       description: metaDescription(article.summary || article.title),
@@ -78,10 +78,7 @@ export default async function NoticiaPage({ params }: { params: Promise<{ slug: 
 
   const cat = getCategory(article.category);
   const reporter = getReporter(article.reporter_slug);
-  const img =
-    article.image_url ||
-    PATTERN_IMAGES[article.category] ||
-    PATTERN_IMAGES.general;
+  const img = article.image_url || `${getPublicSiteUrl()}${DEFAULT_ARTICLE_IMAGE}`;
 
   let related: Article[] = [];
   let latest: Article[] = [];
@@ -266,7 +263,7 @@ export default async function NoticiaPage({ params }: { params: Promise<{ slug: 
               showBadge={false}
             />
             <figcaption className="bg-canvas px-4 py-3 text-xs font-medium text-text-muted">
-              {primarySource
+              {article.image_url && primarySource
                 ? `Imagem: ${primarySource.name || article.source || 'Fonte original'}`
                 : 'Imagem ilustrativa selecionada pela redação do Portal Cerrado.'}
             </figcaption>

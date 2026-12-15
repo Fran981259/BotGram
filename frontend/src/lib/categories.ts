@@ -59,19 +59,22 @@ export function categorySlug(value: unknown): string | null {
   return Object.hasOwn(CATEGORIES, slug) ? slug : null;
 }
 
+/** Imagem padrão do portal, usada quando a matéria não tem fotografia. */
+export const DEFAULT_ARTICLE_IMAGE = "/images/portal-cerrado-padrao.webp";
+
 export const PATTERN_IMAGES: Record<string, string> = {
-  technology: "https://images.unsplash.com/photo-1518770660439-4636190af475?w=600&h=400&fit=crop",
-  tech: "https://images.unsplash.com/photo-1518770660439-4636190af475?w=600&h=400&fit=crop",
-  sports: "https://images.unsplash.com/photo-1579952363873-27f3bade9f55?w=600&h=400&fit=crop",
-  politics: "https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?w=600&h=400&fit=crop",
-  economy: "https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=600&h=400&fit=crop",
-  health: "https://images.unsplash.com/photo-1559757175-5700dde675bc?w=600&h=400&fit=crop",
-  security: "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?w=600&h=400&fit=crop",
-  science: "https://images.unsplash.com/photo-1507413245164-6160d8298b31?w=600&h=400&fit=crop",
-  entertainment: "https://images.unsplash.com/photo-1485846234645-a62644f84728?w=600&h=400&fit=crop",
-  agriculture: "https://images.unsplash.com/photo-1500937386664-56d1dfef3854?w=600&h=400&fit=crop",
-  education: "https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=600&h=400&fit=crop",
-  culture: "https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=600&h=400&fit=crop",
-  clima: "https://images.unsplash.com/photo-1504608524841-42fe6f032b4b?w=600&h=400&fit=crop",
-  general: "https://images.unsplash.com/photo-1504711434969-e33886168f5c?w=600&h=400&fit=crop",
+  technology: DEFAULT_ARTICLE_IMAGE,
+  tech: DEFAULT_ARTICLE_IMAGE,
+  sports: DEFAULT_ARTICLE_IMAGE,
+  politics: DEFAULT_ARTICLE_IMAGE,
+  economy: DEFAULT_ARTICLE_IMAGE,
+  health: DEFAULT_ARTICLE_IMAGE,
+  security: DEFAULT_ARTICLE_IMAGE,
+  science: DEFAULT_ARTICLE_IMAGE,
+  entertainment: DEFAULT_ARTICLE_IMAGE,
+  agriculture: DEFAULT_ARTICLE_IMAGE,
+  education: DEFAULT_ARTICLE_IMAGE,
+  culture: DEFAULT_ARTICLE_IMAGE,
+  clima: DEFAULT_ARTICLE_IMAGE,
+  general: DEFAULT_ARTICLE_IMAGE,
 };

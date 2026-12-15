@@ -2,8 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Image from "next/image";
-import { getCategory } from "@/lib/categories";
-import { ImageFallback } from "@/components/editorial/ImageFallback";
+import { DEFAULT_ARTICLE_IMAGE, getCategory } from "@/lib/categories";
 import type { Article } from "@/lib/api";
 
 /**
@@ -36,14 +35,13 @@ export function ArticleImage({
   priority = false,
   className = "aspect-[16/9]",
   showBadge = true,
-  denso = false,
 }: {
   article: Article;
   sizes?: string;
   priority?: boolean;
   className?: string;
   showBadge?: boolean;
-  /** Miniatura pequena: o artefato fica sem rótulo para não cortar o texto. */
+  /** Mantido por compatibilidade com os chamadores; a imagem padrão não usa rótulo. */
   denso?: boolean;
 }) {
   const initialSrc = safeImageUrl(article.image_url);
@@ -58,19 +56,18 @@ export function ArticleImage({
   const cat = getCategory(article.category);
   const semFoto = src === null || errored;
 
-  // Sem foto utilizável, o artefato editorial ocupa exatamente a mesma caixa.
-  // A classe com a razão vem junto, então não há deslocamento de layout.
+  // Sem foto utilizável, usa a imagem padrão do portal na mesma caixa (sem
+  // deslocamento de layout). É um arquivo local, nunca de terceiros.
   if (semFoto) {
     return (
-      <div className={`relative shrink-0 overflow-hidden ${className}`}>
-        {/* Sem classe de posição: o artefato já ocupa a caixa inteira. Sem selo
-            de editoria, porque o próprio artefato declara a editoria — os dois
-            juntos apareciam empilhados no herói. */}
-        <ImageFallback
-          category={article.category}
-          slug={article.slug}
-          title={article.title}
-          denso={denso}
+      <div className={`relative shrink-0 overflow-hidden bg-black/5 ${className}`}>
+        <Image
+          src={DEFAULT_ARTICLE_IMAGE}
+          alt="Portal Cerrado — informação que conecta o Brasil real"
+          fill
+          priority={priority}
+          sizes={sizes ?? "(max-width: 640px) 100vw, 50vw"}
+          className="object-cover"
         />
       </div>
     );
