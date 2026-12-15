@@ -1,0 +1,26 @@
+frontend/src/lib/siteMetadata.ts
+  s_d0f73c792673b8::t_2f2c0a38a7ca88 1-2,6
+frontend/src/lib/categories.ts
+  s_d0f73c792673b8::t_2f2c0a38a7ca88 62-64,66-79
+frontend/src/components/home/ArticleImage.tsx
+  s_d0f73c792673b8::t_0e548529d31fde 44
+  s_d0f73c792673b8::t_2f2c0a38a7ca88 5,59-60,63-70
+frontend/src/app/noticia/[slug]/page.tsx
+  s_d0f73c792673b8::t_2f2c0a38a7ca88 15,41,81,266
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "0fc71a172356a501e2191c7bb525a61a3d0d61eb",
+  "prompts": {},
+  "sessions": {
+    "s_d0f73c792673b8": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "2fca8048-9a6f-483f-8d71-7d383d18ae1f",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "razuk <razuk@atualizabrasil.news>"
+    }
+  }
+}
