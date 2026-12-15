@@ -31,7 +31,7 @@ export default function PrivacidadePage() {
             </p>
             <h2>Quem é o controlador</h2>
             <p>
-              Portal Cerrado — [RAZÃO SOCIAL E CNPJ A PREENCHER]. Contato do encarregado pelo
+              Portal Cerrado — CNPJ 18.237.705/0001-92. Contato do encarregado pelo
               tratamento de dados (DPO): contato@portalcerrado.com.br.
             </p>
             <h2>Dados que tratamos e para quê</h2>
