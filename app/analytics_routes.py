@@ -1,10 +1,9 @@
 """First-party, rate-limited page-view tracking routes."""
 
 import ipaddress
-import json
 import os
+from functools import lru_cache
 
-import httpx
 from fastapi import APIRouter, Depends, HTTPException, Request
 from fastapi.responses import JSONResponse
 from loguru import logger
@@ -17,7 +16,6 @@ from app.security import trusted_proxy_hosts
 router = APIRouter()
 _WINDOW_SECONDS = 60
 _MAX_REQUESTS = 30
-_GEO_TTL = 86_400  # 24h cache por IP
 
 
 class TrackRequest(BaseModel):
@@ -82,49 +80,38 @@ def update_time_on_page(payload: UpdateTimeRequest, db=Depends(get_db)):
 # ── helpers ──────────────────────────────────────────────────────────────────
 
 def _lookup_geo(ip: str) -> tuple[str | None, str | None]:
-    """Retorna (city, country) do IP via ip-api.com com cache Redis de 24h."""
-    try:
-        import redis as redis_lib
+    """Retorna (cidade, país) usando base GeoIP LOCAL (LGPD: o IP nunca sai do servidor).
 
-        redis_url = os.environ.get("REDIS_URL", "")
-        r = redis_lib.from_url(redis_url, socket_timeout=1)
-        cache_key = f"geo:{ip}"
-        cached = r.get(cache_key)
-        if cached:
-            data = json.loads(cached)
-            return data.get("city"), data.get("country")
-    except Exception:
-        r = None
-
-    # IPs privados / locais não têm geo
+    Requer GEOIP_DB_PATH apontando para um GeoLite2-City.mmdb e o pacote maxminddb.
+    Sem a base, retorna (None, None). O IP não é armazenado nem enviado a terceiros.
+    """
+    path = os.environ.get("GEOIP_DB_PATH", "")
+    if not path:
+        return None, None
     try:
         addr = ipaddress.ip_address(ip)
         if addr.is_private or addr.is_loopback or addr.is_unspecified:
             return None, None
-    except ValueError:
+        reader = _geo_reader(path)
+        rec = reader.get(ip) if reader else None
+        if not rec:
+            return None, None
+        city = (rec.get("city", {}).get("names", {}) or {}).get("pt-BR") or (
+            rec.get("city", {}).get("names", {}) or {}
+        ).get("en")
+        country = (rec.get("country", {}).get("names", {}) or {}).get("pt-BR") or (
+            rec.get("country", {}).get("names", {}) or {}
+        ).get("en")
+        return city, country
+    except Exception:
         return None, None
 
-    try:
-        resp = httpx.get(
-            f"http://ip-api.com/json/{ip}",
-            params={"fields": "status,city,country", "lang": "pt"},
-            timeout=2.0,
-        )
-        if resp.status_code == 200:
-            data = resp.json()
-            if data.get("status") == "success":
-                city = data.get("city") or None
-                country = data.get("country") or None
-                if r:
-                    try:
-                        r.setex(cache_key, _GEO_TTL, json.dumps({"city": city, "country": country}))
-                    except Exception:
-                        pass
-                return city, country
-    except Exception:
-        pass
 
-    return None, None
+@lru_cache(maxsize=1)
+def _geo_reader(path: str):
+    import maxminddb
+
+    return maxminddb.open_database(path)
 
 
 def _detect_device(ua: str) -> str:

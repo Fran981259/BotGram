@@ -59,7 +59,7 @@ class ComplianceAuditMixin:
                     "lgpd_compliance": has_privacy,
                     "attribution_required": True,
                     "source_citation": all(bool(a.sources) for a in arts),
-                    "personal_data_handled": False,
+                    "personal_data_handled": True,  # analytics first-party (sem IP gravado); ver /privacidade
                     "similarity_threshold": threshold,
                     "max_similarity_observed": round(max_sim, 3),
                     "issues": violations,
